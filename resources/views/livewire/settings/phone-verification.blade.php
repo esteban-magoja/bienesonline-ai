@@ -29,6 +29,13 @@ new class extends Component {
             return;
         }
 
+        // Ya hay un mensaje en camino: no reenviar hasta que pase la espera.
+        if ($user->phoneVerificationCooldownMinutes() > 0) {
+            $this->status = 'sent';
+
+            return;
+        }
+
         $key = 'phone-verification:' . $user->id;
 
         if (RateLimiter::tooManyAttempts($key, 3)) {
@@ -53,8 +60,9 @@ new class extends Component {
     }
 }; ?>
 
-<div>
-    @php($user = auth()->user())
+@php($user = auth()->user())
+@php($cooldownMinutes = ! empty($user->movil) && ! $user->hasVerifiedPhone() ? $user->phoneVerificationCooldownMinutes() : 0)
+<div @if ($cooldownMinutes > 0) wire:poll.60s @endif>
     @if (! empty($user->movil))
         @if ($user->hasVerifiedPhone())
             @if ($showVerified)
@@ -71,7 +79,7 @@ new class extends Component {
                         <p class="text-sm font-semibold text-amber-900 dark:text-amber-200">{{ __('settings.profile.phone_verification_title') }}</p>
                         <p class="mt-1 text-sm text-amber-800 dark:text-amber-300">{{ __('settings.profile.phone_not_verified', ['phone' => $user->movil]) }}</p>
 
-                        @if ($status === 'sent')
+                        @if ($status === 'sent' || $cooldownMinutes > 0)
                             <p class="mt-3 text-sm font-medium text-green-700 dark:text-green-400">{{ __('settings.profile.phone_verification_sent') }}</p>
                         @elseif ($status === 'throttled')
                             <p class="mt-3 text-sm font-medium text-red-700 dark:text-red-400">{{ __('settings.profile.phone_verification_throttled', ['minutes' => $retryMinutes]) }}</p>
@@ -81,9 +89,14 @@ new class extends Component {
                             wire:click="send"
                             wire:loading.attr="disabled"
                             wire:target="send"
-                            class="inline-flex items-center justify-center px-4 py-2 mt-3 text-sm font-medium text-white rounded-md bg-[#128C7E] hover:bg-[#0f7a6d] disabled:opacity-60">
-                            {{ $status === 'sent' ? __('settings.profile.phone_resend_verification') : __('settings.profile.phone_send_verification') }}
+                            @disabled($cooldownMinutes > 0)
+                            class="inline-flex items-center justify-center px-4 py-2 mt-3 text-sm font-medium text-white rounded-md bg-[#128C7E] hover:bg-[#0f7a6d] disabled:opacity-60 disabled:cursor-not-allowed disabled:hover:bg-[#128C7E]">
+                            {{ $status === 'sent' || $cooldownMinutes > 0 ? __('settings.profile.phone_resend_verification') : __('settings.profile.phone_send_verification') }}
                         </button>
+
+                        @if ($cooldownMinutes > 0)
+                            <p class="mt-2 text-xs text-amber-800 dark:text-amber-300">{{ trans_choice('settings.profile.phone_resend_available_in', $cooldownMinutes, ['minutes' => $cooldownMinutes]) }}</p>
+                        @endif
                     </div>
                 </div>
             </div>

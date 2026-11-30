@@ -280,8 +280,10 @@
 			</div>
 		</div>
 
-		{{-- Verificación del móvil de WhatsApp (solo se ve si falta verificar) --}}
-		@if (! auth()->user()->hasVerifiedPhone())
+		{{-- Verificación del móvil de WhatsApp: solo si falta verificar y pasaron unos minutos
+		     desde el registro (el link ya se envió al registrarse y puede tardar en llegar) --}}
+		@if (! auth()->user()->hasVerifiedPhone()
+			&& auth()->user()->created_at?->lte(now()->subMinutes(config('whatsapp.verification_reminder_delay_minutes'))))
 			<div class="mt-6 max-w-3xl mx-auto">
 				<livewire:settings.phone-verification />
 			</div>

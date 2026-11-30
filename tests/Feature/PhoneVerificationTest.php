@@ -70,13 +70,22 @@ describe('verify button in profile', function () {
     });
 
     it('shows the verify box in the dashboard to users with an unverified phone', function () {
-        $user = makeVerifiedPhoneUser(['movil_verified_at' => null]);
+        $user = makeVerifiedPhoneUser(['movil_verified_at' => null, 'created_at' => now()->subHour()]);
 
         $this->actingAs($user)
             ->get('/dashboard')
             ->assertOk()
             ->assertSee(__('settings.profile.phone_verification_title'))
             ->assertSee(__('settings.profile.phone_send_verification'));
+    });
+
+    it('does not show the verify box in the dashboard to users who just registered', function () {
+        $user = makeVerifiedPhoneUser(['movil_verified_at' => null, 'created_at' => now()->subMinutes(5)]);
+
+        $this->actingAs($user)
+            ->get('/dashboard')
+            ->assertOk()
+            ->assertDontSee(__('settings.profile.phone_verification_title'));
     });
 
     it('does not show the verify box in the dashboard to users with a verified phone', function () {
@@ -110,6 +119,7 @@ describe('verify button in profile', function () {
     });
 
     it('limits the verification messages to 3 per hour', function () {
+        config(['whatsapp.verification_resend_cooldown_minutes' => 0]);
         $user = makeVerifiedPhoneUser(['movil_verified_at' => null]);
         RateLimiter::clear('phone-verification:' . $user->id);
 
@@ -124,6 +134,38 @@ describe('verify button in profile', function () {
 
         Notification::assertSentToTimes($user, PhoneVerificationNotification::class, 3);
         RateLimiter::clear('phone-verification:' . $user->id);
+    });
+
+    it('disables the button for a few minutes after sending the message', function () {
+        config(['whatsapp.verification_resend_cooldown_minutes' => 5]);
+        $user = makeVerifiedPhoneUser(['movil_verified_at' => null]);
+        RateLimiter::clear('phone-verification:' . $user->id);
+
+        $this->actingAs($user);
+        $component = Volt::test('settings.phone-verification')->call('send');
+
+        expect($component->html())->toMatch('/<button[^>]*\sdisabled[\s>]/');
+        $component->assertSee(trans_choice('settings.profile.phone_resend_available_in', 5, ['minutes' => 5]));
+
+        $component->call('send');
+        Notification::assertSentToTimes($user, PhoneVerificationNotification::class, 1);
+
+        $this->travel(6)->minutes();
+        Volt::test('settings.phone-verification')->call('send');
+        Notification::assertSentToTimes($user, PhoneVerificationNotification::class, 2);
+
+        RateLimiter::clear('phone-verification:' . $user->id);
+    });
+
+    it('enables the button again when the phone number changes', function () {
+        $user = makeVerifiedPhoneUser(['movil_verified_at' => null]);
+        $user->sendPhoneVerification();
+
+        expect($user->phoneVerificationCooldownMinutes())->toBeGreaterThan(0);
+
+        $user->update(['movil' => '+5491187654321']);
+
+        expect($user->fresh()->phoneVerificationCooldownMinutes())->toBe(0);
     });
 
     it('does not send anything when the phone is already verified', function () {

@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Contracts\Translation\HasLocalePreference;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Notifications\Notifiable;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Str;
 use Wave\Traits\HasProfileKeyValues;
 use Wave\User as WaveUser;
@@ -102,6 +103,7 @@ class User extends WaveUser implements HasLocalePreference
 
             $user->movil_verified_at = null;
             $user->movil_verification_token = null;
+            Cache::forget($user->phoneVerificationCooldownKey());
         });
 
         // Listen for the created event of the model
@@ -132,6 +134,28 @@ class User extends WaveUser implements HasLocalePreference
         }
 
         $this->notify(new \App\Notifications\PhoneVerificationNotification);
+
+        $cooldownMinutes = (int) config('whatsapp.verification_resend_cooldown_minutes');
+
+        if ($cooldownMinutes > 0) {
+            Cache::put($this->phoneVerificationCooldownKey(), now()->addMinutes($cooldownMinutes)->timestamp, now()->addMinutes($cooldownMinutes));
+        }
+    }
+
+    /**
+     * Minutos que faltan para poder pedir otro link de verificación (0 si ya se puede).
+     */
+    public function phoneVerificationCooldownMinutes(): int
+    {
+        $availableAt = (int) Cache::get($this->phoneVerificationCooldownKey(), 0);
+        $seconds = $availableAt - now()->timestamp;
+
+        return $seconds > 0 ? (int) ceil($seconds / 60) : 0;
+    }
+
+    private function phoneVerificationCooldownKey(): string
+    {
+        return 'phone-verification-sent:' . $this->id;
     }
 
     private static function phoneDigits(?string $phone): string

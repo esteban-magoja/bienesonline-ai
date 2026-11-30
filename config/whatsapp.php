@@ -26,6 +26,19 @@ return [
     'api_url' => 'https://graph.facebook.com',
 
     /*
+    | Minutos desde el registro antes de mostrar en /dashboard el aviso
+    | "Verifica tu número de WhatsApp". Al registrarse ya se envía el link
+    | (en cola, puede tardar unos minutos): así el usuario nuevo no lo pide de nuevo.
+    */
+    'verification_reminder_delay_minutes' => (int) env('WHATSAPP_VERIFICATION_REMINDER_DELAY', 30),
+
+    /*
+    | Minutos que el botón "Verificar mi WhatsApp" queda desactivado después de
+    | cada envío del link (incluido el del registro), mientras el mensaje llega.
+    */
+    'verification_resend_cooldown_minutes' => (int) env('WHATSAPP_VERIFICATION_RESEND_COOLDOWN', 5),
+
+    /*
     |--------------------------------------------------------------------------
     | Webhook (mensajes entrantes y estados de entrega)
     |--------------------------------------------------------------------------
