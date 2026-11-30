@@ -3,7 +3,9 @@
 {"type":"database","name":"admin_bienes_paraguay"},
 {"type":"table","name":"c","database":"admin_bienes_paraguay","data":
 [
-{"fecha":"2026-11-19 20:49:30","nombre":"Carlos Augusto","email":"coelho.br@icloud.com","telefono":"11981324370","tipo_inmueble":"Departamento","tipo_operacion":"Venta","provincia_inmueble":"Amambay","localidad_inmueble":"Pedro Juan Caballero"}
+{"fecha":"2026-11-23 13:42:55","nombre":"Isac","email":"isacguiofc@gmail.com","telefono":"11961748923","tipo_inmueble":"Departamento","tipo_operacion":"Venta","provincia_inmueble":"Amambay","localidad_inmueble":"Pedro Juan Caballero"},
+{"fecha":"2026-11-23 14:26:38","nombre":"Wilma","email":"wilmadesouzatereschuk@gmail.com","telefono":"6799495532","tipo_inmueble":"Departamento","tipo_operacion":"Venta","provincia_inmueble":"Amambay","localidad_inmueble":"Pedro Juan Caballero"},
+{"fecha":"2026-11-26 23:45:21","nombre":"Rùbia Rodrigues","email":"rubir_rodrigues@icloud.com","telefono":"17997022811","tipo_inmueble":"Departamento","tipo_operacion":"Venta","provincia_inmueble":"Amambay","localidad_inmueble":"Pedro Juan Caballero"}
 ]
 }
 ]

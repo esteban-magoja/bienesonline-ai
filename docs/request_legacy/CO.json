@@ -3,12 +3,10 @@
 {"type":"database","name":"admin_bienes_colombia"},
 {"type":"table","name":"c","database":"admin_bienes_colombia","data":
 [
-{"fecha":"2026-11-16 21:07:49","nombre":"Edinson ","email":"edinsoncandiaexito183@gmail.com","telefono":"3118145363","tipo_inmueble":"Casa","tipo_operacion":"Venta","provincia_inmueble":"Cundinamarca","localidad_inmueble":"Soacha"},
-{"fecha":"2026-11-17 23:22:31","nombre":"blanca I. Gomez","email":"blancbern98@gmail.com","telefono":"","tipo_inmueble":"Lote","tipo_operacion":"Venta","provincia_inmueble":"Cundinamarca","localidad_inmueble":"Silvania"},
-{"fecha":"2026-11-18 17:06:14","nombre":"Gloria reyes","email":"glopa-ducu@hotmail.com","telefono":"3146546575","tipo_inmueble":"Apartamento","tipo_operacion":"Arriendo","provincia_inmueble":"Valle Del Cauca","localidad_inmueble":"Cartago"},
-{"fecha":"2026-11-18 23:41:56","nombre":"Mónica","email":"grupoeliteempresarial@hotmail.com","telefono":"3135793131","tipo_inmueble":"Casa","tipo_operacion":"Arriendo","provincia_inmueble":"Antioquia","localidad_inmueble":"Rionegro"},
-{"fecha":"2026-11-19 09:32:01","nombre":"Lina orozco","email":"affinitygroup2023@gmail.com","telefono":"3043383024","tipo_inmueble":"Local","tipo_operacion":"Arriendo","provincia_inmueble":"Bolívar","localidad_inmueble":"Cartagena De Indias"},
-{"fecha":"2026-11-19 09:40:51","nombre":"Gloria reyes","email":"glopa-ducu@hotmail.com","telefono":"3146546575","tipo_inmueble":"Apartamento","tipo_operacion":"Arriendo","provincia_inmueble":"Valle Del Cauca","localidad_inmueble":"Cartago"}
+{"fecha":"2026-11-23 21:34:01","nombre":"ivanb","email":"Ivanbastidas24@gmail.com","telefono":"3155468640","tipo_inmueble":"Lote","tipo_operacion":"Venta","provincia_inmueble":"Valle Del Cauca","localidad_inmueble":"Cali"},
+{"fecha":"2026-11-25 14:22:23","nombre":"Rocio Salgado","email":"rochisj@gmail.com","telefono":"3214498271","tipo_inmueble":"Casa","tipo_operacion":"Arriendo","provincia_inmueble":"Cundinamarca","localidad_inmueble":"Sopo"},
+{"fecha":"2026-11-27 13:08:23","nombre":"Carlos Contreras Mendigaña","email":"contrec694@gmail.com","telefono":"3204694166","tipo_inmueble":"Finca","tipo_operacion":"Venta","provincia_inmueble":"Meta","localidad_inmueble":"Puerto López"},
+{"fecha":"2026-11-27 16:36:24","nombre":"Claudia Ramirez","email":"claudierc@gmail.com","telefono":"3155641775","tipo_inmueble":"Bodega","tipo_operacion":"Arriendo","provincia_inmueble":"Caldas","localidad_inmueble":"Manizales"}
 ]
 }
 ]

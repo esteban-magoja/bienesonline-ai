@@ -3,7 +3,8 @@
 {"type":"database","name":"admin_bienes_argentina"},
 {"type":"table","name":"c","database":"admin_bienes_argentina","data":
 [
-{"fecha":"2026-11-09 12:25:31","nombre":"Axel","email":"axe@gmail.com","telefono":"","tipo_inmueble":"Casa","tipo_operacion":"Venta","provincia_inmueble":"Buenos Aires","localidad_inmueble":"Villa Luzuriaga"}
+{"fecha":"2026-11-24 11:03:39","nombre":"Maria","email":"maria11nicole30@gmail.com","telefono":"3537358572","tipo_inmueble":"Departamento","tipo_operacion":"Alquiler por temporada","provincia_inmueble":"Córdoba","localidad_inmueble":"Córdoba"},
+{"fecha":"2026-11-26 10:08:08","nombre":"Patricia","email":"pato.azcoitia@gmail.com","telefono":"1167625413","tipo_inmueble":"Casa","tipo_operacion":"Alquiler","provincia_inmueble":"Buenos Aires","localidad_inmueble":"San Isidro"}
 ]
 }
 ]

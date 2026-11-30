@@ -3,7 +3,8 @@
 {"type":"database","name":"admin_bienes_guatemala"},
 {"type":"table","name":"c","database":"admin_bienes_guatemala","data":
 [
-{"fecha":"2026-10-24 01:24:17","nombre":"Jackeline Pierri","email":"jackelinepierri@gmail.com","telefono":"42192995","tipo_inmueble":"Casa","tipo_operacion":"Venta","provincia_inmueble":"Guatemala","localidad_inmueble":"Fraijanes"}
+{"fecha":"2026-11-25 08:55:33","nombre":"Annabella","email":"annabelladesosa@gmail.com","telefono":"30810512","tipo_inmueble":"Apartamento","tipo_operacion":"Venta","provincia_inmueble":"Guatemala","localidad_inmueble":"Guatemala"},
+{"fecha":"2026-11-29 22:13:33","nombre":"Francisco Luis André Fillgonio Pérez Girón","email":"luisandrep7@gmail.com","telefono":"45968845","tipo_inmueble":"Casa","tipo_operacion":"Renta","provincia_inmueble":"Petén","localidad_inmueble":"San Benito"}
 ]
 }
 ]

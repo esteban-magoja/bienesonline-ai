@@ -3,9 +3,12 @@
 {"type":"database","name":"admin_bienes_panama"},
 {"type":"table","name":"c","database":"admin_bienes_panama","data":
 [
-{"fecha":"2026-11-16 23:40:24","nombre":"Geneva Vanderhorst","email":"genevavanderhorst@gmail.com","telefono":"+1 404-625-6543","tipo_inmueble":"Apartamento","tipo_operacion":"Alquiler","provincia_inmueble":"Panamá","localidad_inmueble":"El Cangrejo"},
-{"fecha":"2026-11-17 09:46:40","nombre":"Katherine","email":"katherinekst28@gmail.com","telefono":"66468888","tipo_inmueble":"Apartamento","tipo_operacion":"Alquiler","provincia_inmueble":"Chiriquí","localidad_inmueble":"David"},
-{"fecha":"2026-11-23 07:25:47","nombre":"María del mar","email":"madiadelmaralexander@gmail.com","telefono":"658022676","tipo_inmueble":"Apartamento","tipo_operacion":"Alquiler","provincia_inmueble":"Panamá","localidad_inmueble":"Ciudad De Panamá"}
+{"fecha":"2026-11-24 12:52:50","nombre":"Banco Azteca Panamá","email":"alejandro.trejo@bancoaztecapanama.com","telefono":"69684394","tipo_inmueble":"Galera","tipo_operacion":"Alquiler","provincia_inmueble":"Panamá","localidad_inmueble":"Ciudad De Panamá"},
+{"fecha":"2026-11-24 12:58:18","nombre":"Banco Azteca Panamá","email":"alejandro.trejo@bancoaztecapanama.com","telefono":"69684394","tipo_inmueble":"Galera","tipo_operacion":"Alquiler","provincia_inmueble":"Panamá","localidad_inmueble":"Río Abajo"},
+{"fecha":"2026-11-24 13:03:48","nombre":"Banco Azteca Panamá","email":"alejandro.trejo@bancoaztecapanama.com","telefono":"69684394","tipo_inmueble":"Galera","tipo_operacion":"Alquiler","provincia_inmueble":"Panamá","localidad_inmueble":"Las Mañanitas"},
+{"fecha":"2026-11-24 13:07:14","nombre":"Banco Azteca Panamá","email":"alejandro.trejo@bancoaztecapanama.com","telefono":"69684394","tipo_inmueble":"Galera","tipo_operacion":"Alquiler","provincia_inmueble":"Panamá","localidad_inmueble":"San Miguelito"},
+{"fecha":"2026-11-25 07:46:24","nombre":"CAROLINA MOTTA","email":"mottalina@hotmail.com","telefono":"63224519","tipo_inmueble":"Oficina","tipo_operacion":"Alquiler","provincia_inmueble":"Panamá","localidad_inmueble":"Bella Vista"},
+{"fecha":"2026-11-29 14:23:06","nombre":"Roni Koll","email":"ronikollnesher70@icloud.com","telefono":"","tipo_inmueble":"Casa","tipo_operacion":"Alquiler","provincia_inmueble":"Panamá","localidad_inmueble":"Bella Vista"}
 ]
 }
 ]
