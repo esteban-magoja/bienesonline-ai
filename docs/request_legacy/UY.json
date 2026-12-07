@@ -3,7 +3,7 @@
 {"type":"database","name":"admin_bienes_elsalvador"},
 {"type":"table","name":"c","database":"admin_bienes_elsalvador","data":
 [
-{"fecha":"2026-11-28 10:08:39","nombre":"Soraya ","email":"sorjoviso33@gmail.com","telefono":"","tipo_inmueble":"Casa","tipo_operacion":"Venta","provincia_inmueble":"Rocha","localidad_inmueble":"Barra Del Chuy"}
+{"fecha":"2026-12-01 18:24:50","nombre":"lucienne","email":"lumarabal@hotmail.com","telefono":"092558322","tipo_inmueble":"Apartamento","tipo_operacion":"Venta","provincia_inmueble":"Maldonado","localidad_inmueble":"Punta Del Este"}
 ]
 }
 ]

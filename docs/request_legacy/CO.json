@@ -3,10 +3,12 @@
 {"type":"database","name":"admin_bienes_colombia"},
 {"type":"table","name":"c","database":"admin_bienes_colombia","data":
 [
-{"fecha":"2026-11-23 21:34:01","nombre":"ivanb","email":"Ivanbastidas24@gmail.com","telefono":"3155468640","tipo_inmueble":"Lote","tipo_operacion":"Venta","provincia_inmueble":"Valle Del Cauca","localidad_inmueble":"Cali"},
-{"fecha":"2026-11-25 14:22:23","nombre":"Rocio Salgado","email":"rochisj@gmail.com","telefono":"3214498271","tipo_inmueble":"Casa","tipo_operacion":"Arriendo","provincia_inmueble":"Cundinamarca","localidad_inmueble":"Sopo"},
-{"fecha":"2026-11-27 13:08:23","nombre":"Carlos Contreras Mendigaña","email":"contrec694@gmail.com","telefono":"3204694166","tipo_inmueble":"Finca","tipo_operacion":"Venta","provincia_inmueble":"Meta","localidad_inmueble":"Puerto López"},
-{"fecha":"2026-11-27 16:36:24","nombre":"Claudia Ramirez","email":"claudierc@gmail.com","telefono":"3155641775","tipo_inmueble":"Bodega","tipo_operacion":"Arriendo","provincia_inmueble":"Caldas","localidad_inmueble":"Manizales"}
+{"fecha":"2026-12-01 09:14:08","nombre":"yury gutierrez","email":"lineaslonjanacional2@gmail.com","telefono":"31432280655","tipo_inmueble":"Finca","tipo_operacion":"Venta","provincia_inmueble":"Antioquia","localidad_inmueble":"Entrerrios"},
+{"fecha":"2026-12-02 13:16:03","nombre":"Myrelis Viruet ","email":"myrelisviruet@gmail.com","telefono":"7872371008","tipo_inmueble":"Apartamento","tipo_operacion":"Arriendo","provincia_inmueble":"Atlántico","localidad_inmueble":"Soledad"},
+{"fecha":"2026-12-04 09:59:23","nombre":"MAICOL ANDRES MONTES","email":"maicolmcl@hotmail.com","telefono":"3167443272","tipo_inmueble":"Casa","tipo_operacion":"Arriendo","provincia_inmueble":"Risaralda","localidad_inmueble":"Dosquebradas"},
+{"fecha":"2026-12-04 13:08:43","nombre":"MIGUEL ANTONIO","email":"migue8902@hotmail.com","telefono":"3103717628","tipo_inmueble":"Lote","tipo_operacion":"Venta","provincia_inmueble":"Antioquia","localidad_inmueble":"El Peñol"},
+{"fecha":"2026-12-05 08:20:29","nombre":"PABLO MU","email":"genesis.mu@hotmail.com","telefono":"+573204859041","tipo_inmueble":"Bodega","tipo_operacion":"Arriendo","provincia_inmueble":"Cundinamarca","localidad_inmueble":"Madrid"},
+{"fecha":"2026-12-06 17:42:44","nombre":"Jose ","email":"JOSEHXDA@iCLOUD.COM","telefono":"66981439156","tipo_inmueble":"Finca","tipo_operacion":"Venta","provincia_inmueble":"Córdoba","localidad_inmueble":"Montería"}
 ]
 }
 ]

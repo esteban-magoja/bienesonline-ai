@@ -3,9 +3,9 @@
 {"type":"database","name":"admin_bienes_costarica"},
 {"type":"table","name":"c","database":"admin_bienes_costarica","data":
 [
-{"fecha":"2026-11-25 11:32:15","nombre":"Gabriel Espinach","email":"GespinachB@gmail.com","telefono":"72232856","tipo_inmueble":"Casa","tipo_operacion":"Alquiler","provincia_inmueble":"Alajuela","localidad_inmueble":"Guácima"},
-{"fecha":"2026-11-26 08:59:49","nombre":"María linares ","email":"marialinares17031990@gmail.com","telefono":"64838177","tipo_inmueble":"Casa","tipo_operacion":"Venta","provincia_inmueble":"San José","localidad_inmueble":"Mora"},
-{"fecha":"2026-11-29 18:17:22","nombre":"Jose Mario Zeledón ","email":"josemario_zeledon@hotmail.com","telefono":"70759350","tipo_inmueble":"Casa","tipo_operacion":"Venta","provincia_inmueble":"San José","localidad_inmueble":"Sabanilla"}
+{"fecha":"2026-11-30 15:06:53","nombre":"Sophie Marescaux ","email":"sophie.marescaux@gmail.com","telefono":"0645905116","tipo_inmueble":"Apartamento","tipo_operacion":"Alquiler","provincia_inmueble":"San José","localidad_inmueble":"Montes De Oca"},
+{"fecha":"2026-12-03 13:23:54","nombre":"JORGE","email":"jsrep@gmail.com","telefono":"88288889","tipo_inmueble":"Bodega","tipo_operacion":"Venta","provincia_inmueble":"San José","localidad_inmueble":"Central"},
+{"fecha":"2026-12-04 12:35:38","nombre":"Tracy Barrantes","email":"barrantestracy1@gmail.com","telefono":"70951596","tipo_inmueble":"Apartamento","tipo_operacion":"Alquiler","provincia_inmueble":"San José","localidad_inmueble":"Santa Ana"}
 ]
 }
 ]

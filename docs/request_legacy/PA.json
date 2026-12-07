@@ -3,12 +3,8 @@
 {"type":"database","name":"admin_bienes_panama"},
 {"type":"table","name":"c","database":"admin_bienes_panama","data":
 [
-{"fecha":"2026-11-24 12:52:50","nombre":"Banco Azteca Panamá","email":"alejandro.trejo@bancoaztecapanama.com","telefono":"69684394","tipo_inmueble":"Galera","tipo_operacion":"Alquiler","provincia_inmueble":"Panamá","localidad_inmueble":"Ciudad De Panamá"},
-{"fecha":"2026-11-24 12:58:18","nombre":"Banco Azteca Panamá","email":"alejandro.trejo@bancoaztecapanama.com","telefono":"69684394","tipo_inmueble":"Galera","tipo_operacion":"Alquiler","provincia_inmueble":"Panamá","localidad_inmueble":"Río Abajo"},
-{"fecha":"2026-11-24 13:03:48","nombre":"Banco Azteca Panamá","email":"alejandro.trejo@bancoaztecapanama.com","telefono":"69684394","tipo_inmueble":"Galera","tipo_operacion":"Alquiler","provincia_inmueble":"Panamá","localidad_inmueble":"Las Mañanitas"},
-{"fecha":"2026-11-24 13:07:14","nombre":"Banco Azteca Panamá","email":"alejandro.trejo@bancoaztecapanama.com","telefono":"69684394","tipo_inmueble":"Galera","tipo_operacion":"Alquiler","provincia_inmueble":"Panamá","localidad_inmueble":"San Miguelito"},
-{"fecha":"2026-11-25 07:46:24","nombre":"CAROLINA MOTTA","email":"mottalina@hotmail.com","telefono":"63224519","tipo_inmueble":"Oficina","tipo_operacion":"Alquiler","provincia_inmueble":"Panamá","localidad_inmueble":"Bella Vista"},
-{"fecha":"2026-11-29 14:23:06","nombre":"Roni Koll","email":"ronikollnesher70@icloud.com","telefono":"","tipo_inmueble":"Casa","tipo_operacion":"Alquiler","provincia_inmueble":"Panamá","localidad_inmueble":"Bella Vista"}
+{"fecha":"2026-12-01 14:55:06","nombre":"Viviana Villarreal","email":"vivilorem@gmail.com","telefono":"68453516","tipo_inmueble":"Apartamento","tipo_operacion":"Alquiler","provincia_inmueble":"Panamá","localidad_inmueble":"Ciudad De Panamá"},
+{"fecha":"2026-12-01 16:39:21","nombre":"Maru","email":"romeromn18@gmail.com","telefono":"68210062","tipo_inmueble":"Apartamento","tipo_operacion":"Alquiler","provincia_inmueble":"Panamá","localidad_inmueble":"San Francisco"}
 ]
 }
 ]
