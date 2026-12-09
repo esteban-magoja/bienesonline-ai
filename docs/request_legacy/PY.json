@@ -3,7 +3,7 @@
 {"type":"database","name":"admin_bienes_paraguay"},
 {"type":"table","name":"c","database":"admin_bienes_paraguay","data":
 [
-{"fecha":"2026-12-07 10:47:52","nombre":"Kelly Machado","email":"eumachadokelly@gmail.com","telefono":"+5573999084518","tipo_inmueble":"Casa","tipo_operacion":"Venta","provincia_inmueble":"Amambay","localidad_inmueble":"Pedro Juan Caballero"}
+{"fecha":"2026-12-07 10:48:52","nombre":"Kelly Machado","email":"eumachadokelly@gmail.com","telefono":"+5573999084518","tipo_inmueble":"Casa","tipo_operacion":"Venta","provincia_inmueble":"Amambay","localidad_inmueble":"Pedro Juan Caballero"}
 ]
 }
 ]

@@ -3,7 +3,7 @@
 {"type":"database","name":"admin_bienes_elsalvador"},
 {"type":"table","name":"c","database":"admin_bienes_elsalvador","data":
 [
-{"fecha":"2026-12-01 18:24:50","nombre":"lucienne","email":"lumarabal@hotmail.com","telefono":"092558322","tipo_inmueble":"Apartamento","tipo_operacion":"Venta","provincia_inmueble":"Maldonado","localidad_inmueble":"Punta Del Este"}
+{"fecha":"2026-12-01 18:24:50","nombre":"lucienne","email":"lumarabal@hotmail.com","telefono":"+59892558322","tipo_inmueble":"Apartamento","tipo_operacion":"Venta","provincia_inmueble":"Maldonado","localidad_inmueble":"Punta Del Este"}
 ]
 }
 ]

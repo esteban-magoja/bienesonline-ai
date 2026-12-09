@@ -3,8 +3,8 @@
 {"type":"database","name":"admin_bienes_panama"},
 {"type":"table","name":"c","database":"admin_bienes_panama","data":
 [
-{"fecha":"2026-12-01 14:55:06","nombre":"Viviana Villarreal","email":"vivilorem@gmail.com","telefono":"68453516","tipo_inmueble":"Apartamento","tipo_operacion":"Alquiler","provincia_inmueble":"Panamá","localidad_inmueble":"Ciudad De Panamá"},
-{"fecha":"2026-12-01 16:39:21","nombre":"Maru","email":"romeromn18@gmail.com","telefono":"68210062","tipo_inmueble":"Apartamento","tipo_operacion":"Alquiler","provincia_inmueble":"Panamá","localidad_inmueble":"San Francisco"}
+{"fecha":"2026-12-01 14:55:06","nombre":"Viviana Villarreal","email":"vivilorem@gmail.com","telefono":"+50768453516","tipo_inmueble":"Apartamento","tipo_operacion":"Alquiler","provincia_inmueble":"Panamá","localidad_inmueble":"Ciudad De Panamá"},
+{"fecha":"2026-12-01 16:39:21","nombre":"Maru","email":"romeromn18@gmail.com","telefono":"+50768210062","tipo_inmueble":"Apartamento","tipo_operacion":"Alquiler","provincia_inmueble":"Panamá","localidad_inmueble":"San Francisco"}
 ]
 }
 ]
