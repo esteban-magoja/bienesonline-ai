@@ -1382,8 +1382,9 @@ Extiende `/es/inmobiliaria/{username}` / `/en/realtor/{username}` a un mini-siti
 
 `PropertyRequestCreated` (disparado por `PropertyRequestObserver` y por `import:legacy-requests`) → `NotifyMatchingListings` (queued):
 - Busca anuncios con score ≥ `matching.min_score_to_notify` (70) y envía **un** WhatsApp por dueño (agrupa por `user_id`), solo si tiene `movil`, `whatsapp_opt_in` y el móvil verificado (`movil_verified_at`)
-- Solo envía entre 10:00 y 24:00; throttle por usuario de 60 min (1 día si la solicitud viene de importación legacy) con `Cache::add()` atómico
-- Test: `NotifyMatchingListingsTest`
+- Solo envía entre 10:00 y 24:00; throttle por usuario de 60 min (igual para solicitudes del sitio y legacy) con `Cache::add()` atómico
+- Plantillas (`PropertyMatchAdNotification`, Diciembre 2026): con acceso premium `match_ad_contact` (`match_consulta`/`match_contact`: nombre, contacto e "Interesado en"); sin premium `match_ad_notice` (`match_aviso`/`match_notice`: sin contacto). Variables con nombre (`owner_name`, `name`, `contact`, `interest`) y botón URL dinámico a `/dashboard/matches/listing/{id}` del anuncio con mayor score del dueño. Contacto: `client_phone` → móvil del usuario → email; nunca usa los datos del usuario de importación legacy. Sin anuncio o solicitud cae a la plantilla general `match_ad`
+- Tests: `NotifyMatchingListingsTest`, `PropertyMatchAdNotificationTest`
 
 **Email** (`NotifyMatchingListingsByEmail`, listener separado, queued): mismo matching/umbral, envía `PropertyMatchAdEmailNotification` (link a `/dashboard/matches`) solo a dueños con `email_verified_at`, sin requerir premium ni ventana horaria. Máximo **1 email por usuario y día** (`Cache::add()` + respaldo en `email_message_logs`). Log en admin: **"Logs Email"** (`EmailMessageLogResource`). Test: `NotifyMatchingListingsByEmailTest`
 

@@ -23,11 +23,8 @@ class NotifyMatchingListings implements ShouldQueue
     /** Hora de fin del rango permitido de envío (exclusive, 24 = medianoche). */
     private const SEND_HOUR_END = 24;
 
-    /** Mínimo de minutos entre mensajes al mismo usuario (flujo normal). */
+    /** Mínimo de minutos entre mensajes al mismo usuario (igual para solicitudes del sitio y legacy). */
     private const THROTTLE_MINUTES = 60;
-
-    /** Mínimo de minutos entre mensajes al mismo usuario durante importación legacy (1 día). */
-    private const THROTTLE_MINUTES_LEGACY = 1440;
 
     /**
      * Fuera de horario el job se re-encola con release(), lo que consume un intento.
@@ -49,7 +46,7 @@ class NotifyMatchingListings implements ShouldQueue
 
         $propertyRequest = $event->propertyRequest;
         $minScore        = config('matching.min_score_to_notify', 70);
-        $throttleMinutes = $event->isLegacyImport ? self::THROTTLE_MINUTES_LEGACY : self::THROTTLE_MINUTES;
+        $throttleMinutes = self::THROTTLE_MINUTES;
 
         try {
             $matches = $this->matchingService->findMatchesForRequest($propertyRequest, 50);
@@ -86,8 +83,12 @@ class NotifyMatchingListings implements ShouldQueue
                     continue;
                 }
 
+                // El botón del mensaje lleva a los matches del anuncio con mayor score de este dueño
+                $bestListing = $ownerListings->sortByDesc(fn ($listing) => $listing->match_score ?? 0)->first();
+
                 $user->notify(new PropertyMatchAdNotification(
                     propertyRequestId: $propertyRequest->id,
+                    propertyListingId: $bestListing?->id,
                 ));
 
                 Log::info("Notified listing owner #{$user->id} about new request #{$propertyRequest->id} ({$ownerListings->count()} matching listings)");
@@ -104,17 +105,9 @@ class NotifyMatchingListings implements ShouldQueue
      */
     private function acquireThrottleLock(int $userId, int $minutes): bool
     {
-        if ($minutes >= 1440) {
-            // Throttle diario: key por día, TTL hasta fin del día
-            $cacheKey = "wa_notify_throttle_{$userId}_" . now()->format('Y-m-d');
-            $ttl      = now()->secondsUntilEndOfDay() + 1;
-        } else {
-            // Throttle por minutos: TTL exacto en segundos
-            $cacheKey = "wa_notify_throttle_{$userId}_" . now()->format('Y-m-d-H');
-            $ttl      = $minutes * 60;
-        }
+        $cacheKey = "wa_notify_throttle_{$userId}_" . now()->format('Y-m-d-H');
 
-        return Cache::add($cacheKey, 1, $ttl);
+        return Cache::add($cacheKey, 1, $minutes * 60);
     }
 
     /**

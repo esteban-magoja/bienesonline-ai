@@ -116,6 +116,37 @@ return [
                 'language' => env('WHATSAPP_MATCH_AD_LANGUAGE_EN', 'en'),
             ],
         ],
+
+        /*
+         * Aviso de match con los datos del interesado, para dueños con acceso premium.
+         * Variables con nombre: owner_name, name, contact, interest.
+         * Botón URL dinámico: /dashboard/matches/listing/{{1}} (ID del anuncio).
+         */
+        'match_ad_contact' => [
+            'es' => [
+                'name' => env('WHATSAPP_MATCH_CONTACT_TEMPLATE_ES', 'match_consulta'),
+                'language' => env('WHATSAPP_MATCH_CONTACT_LANGUAGE_ES', 'es'),
+            ],
+            'en' => [
+                'name' => env('WHATSAPP_MATCH_CONTACT_TEMPLATE_EN', 'match_contact'),
+                'language' => env('WHATSAPP_MATCH_CONTACT_LANGUAGE_EN', 'en'),
+            ],
+        ],
+
+        /*
+         * Aviso de match sin datos de contacto, para dueños sin acceso premium.
+         * Variables con nombre: owner_name, name, interest. Mismo botón que match_ad_contact.
+         */
+        'match_ad_notice' => [
+            'es' => [
+                'name' => env('WHATSAPP_MATCH_NOTICE_TEMPLATE_ES', 'match_aviso'),
+                'language' => env('WHATSAPP_MATCH_NOTICE_LANGUAGE_ES', 'es'),
+            ],
+            'en' => [
+                'name' => env('WHATSAPP_MATCH_NOTICE_TEMPLATE_EN', 'match_notice'),
+                'language' => env('WHATSAPP_MATCH_NOTICE_LANGUAGE_EN', 'en'),
+            ],
+        ],
     ],
 
     /*

@@ -21,4 +21,19 @@ return [
     'unread' => 'Unread',
     'all' => 'All',
     'empty_state' => 'You have no notifications',
+
+    /*
+    | Variables for the WhatsApp match templates (match_contact / match_notice).
+    | Meta does not allow line breaks inside variables: single-line texts only.
+    */
+    'whatsapp_match' => [
+        'interest' => ':type for :transaction',
+        'location' => 'in :location',
+        'budget_max' => 'up to :amount',
+        'budget_min' => 'from :amount',
+        'budget_range' => 'between :min and :max',
+        'unknown_name' => 'someone',
+        'not_provided' => 'Not provided',
+        'owner_fallback' => 'there',
+    ],
 ];

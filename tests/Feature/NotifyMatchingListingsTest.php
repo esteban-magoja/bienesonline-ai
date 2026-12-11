@@ -346,14 +346,14 @@ describe('NotifyMatchingListings listener', function () {
         Notification::assertSentTo($listingOwner, PropertyMatchAdNotification::class);
     });
 
-    it('does not send a second notification during legacy import if a message was sent less than 24 hours ago', function () {
+    it('sends a notification during legacy import if the last message was more than 60 minutes ago', function () {
         Notification::fake();
         Carbon::setTestNow(Carbon::parse('2025-01-01 12:00:00'));
 
         $listingOwner = makeTestUser(['movil' => '+5491112345678', 'whatsapp_opt_in' => true, 'movil_verified_at' => now()]);
         $requester    = makeTestUser();
 
-        // Registrar un envío reciente en el log (hace 2 horas — pasaría el throttle de 60min pero no el de 24h)
+        // Envío hace 2 horas: las solicitudes legacy usan el mismo throttle de 60 min que las del sitio
         DB::table('whatsapp_message_logs')->insert([
             'notifiable_type'    => User::class,
             'notifiable_id'      => $listingOwner->id,
@@ -387,17 +387,17 @@ describe('NotifyMatchingListings listener', function () {
         $listener = new NotifyMatchingListings($matchingService);
         $listener->handle(new PropertyRequestCreated($request, isLegacyImport: true));
 
-        Notification::assertNothingSent();
+        Notification::assertSentTo($listingOwner, PropertyMatchAdNotification::class);
     });
 
-    it('sends a notification during legacy import if the last message was more than 24 hours ago', function () {
+    it('does not send a second notification during legacy import if a message was sent less than 60 minutes ago', function () {
         Notification::fake();
         Carbon::setTestNow(Carbon::parse('2025-01-01 12:00:00'));
 
         $listingOwner = makeTestUser(['movil' => '+5491112345678', 'whatsapp_opt_in' => true, 'movil_verified_at' => now()]);
         $requester    = makeTestUser();
 
-        // Registrar un envío hace 25 horas (fuera del throttle de 24h)
+        // Envío hace 30 minutos: dentro del throttle de 60 min
         DB::table('whatsapp_message_logs')->insert([
             'notifiable_type'    => User::class,
             'notifiable_id'      => $listingOwner->id,
@@ -405,8 +405,8 @@ describe('NotifyMatchingListings listener', function () {
             'notification_class' => 'App\Notifications\PropertyMatchAdNotification',
             'event_type'         => 'match_ad',
             'status'             => 'sent',
-            'created_at'         => now()->subHours(25),
-            'updated_at'         => now()->subHours(25),
+            'created_at'         => now()->subMinutes(30),
+            'updated_at'         => now()->subMinutes(30),
         ]);
 
         $request = PropertyRequest::create([
@@ -431,6 +431,48 @@ describe('NotifyMatchingListings listener', function () {
         $listener = new NotifyMatchingListings($matchingService);
         $listener->handle(new PropertyRequestCreated($request, isLegacyImport: true));
 
-        Notification::assertSentTo($listingOwner, PropertyMatchAdNotification::class);
+        Notification::assertNothingSent();
+    });
+
+    it('passes the request and the owner listing with the highest score to the notification', function () {
+        Notification::fake();
+        Carbon::setTestNow(Carbon::parse('2025-01-01 12:00:00'));
+
+        $listingOwner = makeTestUser(['movil' => '+5491112345678', 'whatsapp_opt_in' => true, 'movil_verified_at' => now()]);
+        $requester    = makeTestUser();
+
+        $request = PropertyRequest::create([
+            'user_id'          => $requester->id,
+            'title'            => 'Busco casa',
+            'description'      => 'Necesito casa amplia en Buenos Aires',
+            'property_type'    => 'casa',
+            'transaction_type' => 'venta',
+            'country'          => 'Argentina',
+            'currency'         => 'USD',
+            'is_active'        => true,
+        ]);
+
+        $lowScore              = PropertyListing::factory()->make(['user_id' => $listingOwner->id]);
+        $lowScore->id          = 9_000_001;
+        $lowScore->match_score = 75;
+
+        $highScore              = PropertyListing::factory()->make(['user_id' => $listingOwner->id]);
+        $highScore->id          = 9_000_002;
+        $highScore->match_score = 92;
+
+        $matchingService = Mockery::mock(PropertyMatchingService::class);
+        $matchingService->shouldReceive('findMatchesForRequest')
+            ->once()
+            ->andReturn(collect([$lowScore, $highScore]));
+
+        $listener = new NotifyMatchingListings($matchingService);
+        $listener->handle(new PropertyRequestCreated($request));
+
+        Notification::assertSentTo(
+            $listingOwner,
+            PropertyMatchAdNotification::class,
+            fn (PropertyMatchAdNotification $notification) => $notification->propertyRequestId === $request->id
+                && $notification->propertyListingId === 9_000_002
+        );
     });
 });
