@@ -3,9 +3,8 @@
 {"type":"database","name":"admin_bienes_venezuela"},
 {"type":"table","name":"c","database":"admin_bienes_venezuela","data":
 [
-{"fecha":"2026-11-25 10:07:42","nombre":"Alejandra serra","email":"alejandraserranessi@gmail.com","telefono":"04125972310","tipo_inmueble":"Apartamento","tipo_operacion":"Venta","provincia_inmueble":"Distrito Capital","localidad_inmueble":"Caracas"},
-{"fecha":"2026-11-25 15:29:39","nombre":"Lesby Vargas","email":"parralesky@gmail.com","telefono":"04129355692","tipo_inmueble":"Local","tipo_operacion":"Alquiler","provincia_inmueble":"Distrito Capital","localidad_inmueble":"Caracas"},
-{"fecha":"2026-11-27 10:34:24","nombre":"Carol Ochoa","email":"carolmariamog@gmail.com","telefono":"04241226855","tipo_inmueble":"Casa","tipo_operacion":"Venta","provincia_inmueble":"Distrito Capital","localidad_inmueble":"Caracas"}
+{"fecha":"2026-12-08 15:51:14","nombre":"Brenda Briceño","email":"Bbbb1993@gmail.com","telefono":"04167123313","tipo_inmueble":"Finca","tipo_operacion":"Venta","provincia_inmueble":"Portuguesa","localidad_inmueble":"Guanare"},
+{"fecha":"2026-12-14 09:38:22","nombre":"Luis Burgos","email":"luis.burgos@vepica.com","telefono":"04265904122","tipo_inmueble":"Galpon","tipo_operacion":"Alquiler","provincia_inmueble":"Monagas","localidad_inmueble":"Punta De Mata"}
 ]
 }
 ]

@@ -3,8 +3,9 @@
 {"type":"database","name":"admin_bienes_panama"},
 {"type":"table","name":"c","database":"admin_bienes_panama","data":
 [
-{"fecha":"2026-12-01 14:55:06","nombre":"Viviana Villarreal","email":"vivilorem@gmail.com","telefono":"+50768453516","tipo_inmueble":"Apartamento","tipo_operacion":"Alquiler","provincia_inmueble":"Panamá","localidad_inmueble":"Ciudad De Panamá"},
-{"fecha":"2026-12-01 16:39:21","nombre":"Maru","email":"romeromn18@gmail.com","telefono":"+50768210062","tipo_inmueble":"Apartamento","tipo_operacion":"Alquiler","provincia_inmueble":"Panamá","localidad_inmueble":"San Francisco"}
+{"fecha":"2026-12-09 11:47:56","nombre":"Carlos Humberto Pelaez","email":"pelaezch@gmail.com","telefono":"60701010","tipo_inmueble":"Apartamento","tipo_operacion":"Alquiler","provincia_inmueble":"Panamá","localidad_inmueble":"Ciudad De Panamá"},
+{"fecha":"2026-12-09 18:48:32","nombre":"Dianeth Villamonte","email":"villamontedianeth@gmail.com","telefono":"66258242","tipo_inmueble":"Casa","tipo_operacion":"Alquiler","provincia_inmueble":"Panamá","localidad_inmueble":"San Miguelito"},
+{"fecha":"2026-12-10 20:06:35","nombre":"Juliette","email":"jatencio@outlook.es","telefono":"68262746","tipo_inmueble":"Apartamento","tipo_operacion":"Alquiler","provincia_inmueble":"Panamá","localidad_inmueble":"Betania"}
 ]
 }
 ]
