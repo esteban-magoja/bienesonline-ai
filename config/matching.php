@@ -84,6 +84,23 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | WhatsApp a solicitantes (anuncio nuevo que coincide con su solicitud)
+    |--------------------------------------------------------------------------
+    |
+    | NotifyMatchingRequestsByWhatsApp. El email (NotifyMatchingRequests) usa
+    | min_score_to_notify; el WhatsApp pide un score mayor y tiene sus límites.
+    | - max_listing_age_days: un anuncio reactivado creado hace más días no se avisa.
+    |
+    */
+    'whatsapp_requesters' => [
+        'min_score' => (int) env('MATCHING_WHATSAPP_MIN_SCORE', 80),
+        'max_per_day' => (int) env('MATCHING_WHATSAPP_MAX_PER_DAY', 1),
+        'max_per_week' => (int) env('MATCHING_WHATSAPP_MAX_PER_WEEK', 3),
+        'max_listing_age_days' => (int) env('MATCHING_WHATSAPP_MAX_LISTING_AGE_DAYS', 30),
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
     | Logging
     |--------------------------------------------------------------------------
     |

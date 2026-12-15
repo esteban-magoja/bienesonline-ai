@@ -34,6 +34,8 @@ return [
         'budget_range' => 'entre :min y :max',
         'unknown_name' => 'una persona',
         'not_provided' => 'No informado',
+        'price_on_request' => 'Consultar',
+        'requester_fallback' => 'usuario',
         'owner_fallback' => 'anunciante',
     ],
 ];

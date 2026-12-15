@@ -39,6 +39,17 @@ return [
     'verification_resend_cooldown_minutes' => (int) env('WHATSAPP_VERIFICATION_RESEND_COOLDOWN', 5),
 
     /*
+    | Horario de envío de los avisos de matches (a anunciantes y a solicitantes),
+    | en la zona horaria de la app (config app.timezone, UTC por defecto).
+    | Desde la hora 'start' (inclusive) hasta la hora 'end' (exclusive, 24 = medianoche).
+    | Fuera del horario el job se re-encola hasta la próxima hora 'start'.
+    */
+    'match_notification_hours' => [
+        'start' => (int) env('WHATSAPP_MATCH_HOUR_START', 13),
+        'end' => (int) env('WHATSAPP_MATCH_HOUR_END', 24),
+    ],
+
+    /*
     |--------------------------------------------------------------------------
     | Webhook (mensajes entrantes y estados de entrega)
     |--------------------------------------------------------------------------
@@ -145,6 +156,22 @@ return [
             'en' => [
                 'name' => env('WHATSAPP_MATCH_NOTICE_TEMPLATE_EN', 'match_notice'),
                 'language' => env('WHATSAPP_MATCH_NOTICE_LANGUAGE_EN', 'en'),
+            ],
+        ],
+
+        /*
+         * Aviso al dueño de una solicitud cuando se publica (o importa) un anuncio que coincide.
+         * Variables con nombre: name, search, listing, price.
+         * Botones URL dinámicos: /a/{{1}} (ID del anuncio) y /dashboard/requests/{{1}} (ID de la solicitud).
+         */
+        'new_listing_match' => [
+            'es' => [
+                'name' => env('WHATSAPP_NEW_LISTING_TEMPLATE_ES', 'nuevo_inmueble'),
+                'language' => env('WHATSAPP_NEW_LISTING_LANGUAGE_ES', 'es'),
+            ],
+            'en' => [
+                'name' => env('WHATSAPP_NEW_LISTING_TEMPLATE_EN', 'new_listing_match'),
+                'language' => env('WHATSAPP_NEW_LISTING_LANGUAGE_EN', 'en'),
             ],
         ],
     ],

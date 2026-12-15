@@ -34,6 +34,8 @@ return [
         'budget_range' => 'between :min and :max',
         'unknown_name' => 'someone',
         'not_provided' => 'Not provided',
+        'price_on_request' => 'Price on request',
+        'requester_fallback' => 'there',
         'owner_fallback' => 'there',
     ],
 ];

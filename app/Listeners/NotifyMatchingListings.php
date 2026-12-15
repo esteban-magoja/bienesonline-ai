@@ -17,18 +17,12 @@ class NotifyMatchingListings implements ShouldQueue
 {
     use InteractsWithQueue;
 
-    /** Hora de inicio del rango permitido de envío (inclusive). */
-    private const SEND_HOUR_START = 10;
-
-    /** Hora de fin del rango permitido de envío (exclusive, 24 = medianoche). */
-    private const SEND_HOUR_END = 24;
-
     /** Mínimo de minutos entre mensajes al mismo usuario (igual para solicitudes del sitio y legacy). */
     private const THROTTLE_MINUTES = 60;
 
     /**
      * Fuera de horario el job se re-encola con release(), lo que consume un intento.
-     * Sin esto, el cron de producción (--tries=1) lo da por fallido a las 10:00
+     * Sin esto, el cron de producción (--tries=1) lo da por fallido al abrir el horario
      * con MaxAttemptsExceededException en lugar de enviarlo.
      */
     public int $tries = 3;
@@ -111,40 +105,43 @@ class NotifyMatchingListings implements ShouldQueue
     }
 
     /**
-     * Devuelve true si el usuario recibió un mensaje WhatsApp
-     * en los últimos $minutes minutos.
+     * Devuelve true si el usuario recibió un aviso de match como anunciante
+     * en los últimos $minutes minutos (los avisos como solicitante no cuentan).
      */
     private function wasRecentlyNotified(User $user, int $minutes): bool
     {
         return WhatsAppMessageLog::where('notifiable_type', User::class)
             ->where('notifiable_id', $user->id)
+            ->where('event_type', 'match_ad')
             ->where('status', 'sent')
             ->where('created_at', '>=', now()->subMinutes($minutes))
             ->exists();
     }
 
     /**
-     * Si el job corre fuera del rango horario configurado (11-18), lo re-encola
-     * con retraso hasta las 11:00 del mismo día o del día siguiente.
+     * Si el job corre fuera del horario (whatsapp.match_notification_hours), lo re-encola
+     * hasta la hora de inicio del mismo día o del día siguiente.
      * Devuelve true si se re-encoló (ejecución debe detenerse), false si está en horario.
      */
     private function isOutsideTimeWindow(): bool
     {
-        $now  = Carbon::now();
-        $hour = (int) $now->format('H');
+        $now   = Carbon::now();
+        $hour  = (int) $now->format('H');
+        $start = (int) config('whatsapp.match_notification_hours.start', 13);
+        $end   = (int) config('whatsapp.match_notification_hours.end', 24);
 
-        if ($hour >= self::SEND_HOUR_START && $hour < self::SEND_HOUR_END) {
+        if ($hour >= $start && $hour < $end) {
             return false;
         }
 
-        $nextWindowStart = $now->copy()->setTime(self::SEND_HOUR_START, 0, 0);
+        $nextWindowStart = $now->copy()->setTime($start, 0, 0);
         if ($now->gte($nextWindowStart)) {
             $nextWindowStart->addDay();
         }
 
         $delaySeconds = max(1, $nextWindowStart->getTimestamp() - $now->getTimestamp());
 
-        Log::info("NotifyMatchingListings: fuera de horario ({$hour}h), reagendando en {$delaySeconds}s hasta las 10:00.");
+        Log::info("NotifyMatchingListings: fuera de horario ({$hour}h), reagendando en {$delaySeconds}s hasta las {$start}:00.");
 
         $this->release($delaySeconds);
 

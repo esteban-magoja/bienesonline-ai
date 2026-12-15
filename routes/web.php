@@ -98,6 +98,12 @@ Route::get('/whatsapp-media/{message}', [\App\Http\Controllers\WhatsAppMediaCont
     ->middleware('auth')
     ->name('whatsapp.media');
 
+// Enlace corto a una ficha (botón "Ver inmueble" de la plantilla new_listing_match)
+Route::get('/a/{id}', \App\Http\Controllers\ListingShortLinkController::class)
+    ->whereNumber('id')
+    ->middleware('throttle:60,1')
+    ->name('listing.short');
+
 
 // ============================================================================
 // 1. REDIRECT RAÍZ AL LOCALE POR DEFECTO

@@ -1382,13 +1382,20 @@ Extiende `/es/inmobiliaria/{username}` / `/en/realtor/{username}` a un mini-siti
 
 `PropertyRequestCreated` (disparado por `PropertyRequestObserver` y por `import:legacy-requests`) → `NotifyMatchingListings` (queued):
 - Busca anuncios con score ≥ `matching.min_score_to_notify` (70) y envía **un** WhatsApp por dueño (agrupa por `user_id`), solo si tiene `movil`, `whatsapp_opt_in` y el móvil verificado (`movil_verified_at`)
-- Solo envía entre 10:00 y 24:00; throttle por usuario de 60 min (igual para solicitudes del sitio y legacy) con `Cache::add()` atómico
+- Solo envía entre 13:00 y 24:00 (hora del servidor, UTC; configurable en `whatsapp.match_notification_hours`, compartido con el aviso a solicitantes); throttle por usuario de 60 min (igual para solicitudes del sitio y legacy) con `Cache::add()` atómico
 - Plantillas (`PropertyMatchAdNotification`, Diciembre 2026): con acceso premium `match_ad_contact` (`match_consulta`/`match_contact`: nombre, contacto e "Interesado en"); sin premium `match_ad_notice` (`match_aviso`/`match_notice`: sin contacto). Variables con nombre (`owner_name`, `name`, `contact`, `interest`) y botón URL dinámico a `/dashboard/matches/listing/{id}` del anuncio con mayor score del dueño. Contacto: `client_phone` → móvil del usuario → email; nunca usa los datos del usuario de importación legacy. Sin anuncio o solicitud cae a la plantilla general `match_ad`
 - Tests: `NotifyMatchingListingsTest`, `PropertyMatchAdNotificationTest`
 
 **Email** (`NotifyMatchingListingsByEmail`, listener separado, queued): mismo matching/umbral, envía `PropertyMatchAdEmailNotification` (link a `/dashboard/matches`) solo a dueños con `email_verified_at`, sin requerir premium ni ventana horaria. Máximo **1 email por usuario y día** (`Cache::add()` + respaldo en `email_message_logs`). Log en admin: **"Logs Email"** (`EmailMessageLogResource`). Test: `NotifyMatchingListingsByEmailTest`
 
-(La dirección inversa — anuncio nuevo → solicitantes — es `NotifyMatchingRequests`: solo email + `database`, sin WhatsApp; solo a usuarios con `email_verified_at` (sin requerir premium); excluye las solicitudes legacy por `user_id` = `config('import.legacy_requests_user_id')` (1), un aviso por usuario (su solicitud de mayor score) y máximo 1 por día. Test: `NotifyMatchingRequestsTest`.)
+### Anuncio nuevo → solicitantes (Diciembre 2026)
+
+`PropertyListingCreated` (alta, importación o reactivación) dispara dos listeners. Ambos excluyen las solicitudes legacy (`user_id` = `config('import.legacy_requests_user_id')`) y las del propio dueño del anuncio, y avisan una vez por usuario (su solicitud de mayor score):
+- **Email** (`NotifyMatchingRequests`): email + `database`, score ≥ 70, solo con `email_verified_at` (sin premium), máximo 1 por día. Test: `NotifyMatchingRequestsTest`
+- **WhatsApp** (`NotifyMatchingRequestsByWhatsApp` → `NewListingMatchWhatsAppNotification`, `event_type = match_request`): plantilla `new_listing_match` (`nuevo_inmueble`/`new_listing_match`, Utility), variables `name`, `search`, `listing`, `price` y dos botones URL: `/a/{id anuncio}` y `/dashboard/requests/{id solicitud}`. Requiere opt-in y móvil verificado. Límites en `config('matching.whatsapp_requesters')`: score ≥ 80, nunca el mismo anuncio dos veces al mismo usuario, 1 por día y 3 cada 7 días (contados en `whatsapp_message_logs`), de 13 a 24 h UTC (`whatsapp.match_notification_hours`; fuera, `release()`), y no avisa anuncios reactivados creados hace más de 30 días. No corre el matching si `WHATSAPP_ENABLED=false`. Test: `NotifyMatchingRequestsByWhatsAppTest`
+- **Enlace corto** `/a/{id}` (`ListingShortLinkController`): 301 a la ficha en el idioma del usuario logueado (o del navegador) con `utm_source=whatsapp`. Existe porque la URL base del botón no se puede cambiar una vez aprobada la plantilla
+- Los textos de las variables (solicitud, anuncio, precio) los arma `App\Services\WhatsAppMatchFormatter`, compartido con `PropertyMatchAdNotification`
+- El throttle de 60 min de `NotifyMatchingListings` cuenta solo los avisos `match_ad`: los avisos como solicitante no lo bloquean
 
 ## SEO de Fichas y Anuncios Relacionados (Septiembre 2026)
 

@@ -5,13 +5,11 @@ namespace App\Notifications;
 use App\Channels\WhatsAppChannel;
 use App\Contracts\ProvidesWhatsAppLogContext;
 use App\Models\PropertyRequest;
-use App\Models\PropertyType;
-use App\Models\TransactionType;
 use App\Models\User;
+use App\Services\WhatsAppMatchFormatter;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Notifications\Notification;
-use Illuminate\Support\Str;
 
 /**
  * Aviso por WhatsApp al dueño de un anuncio cuando una solicitud nueva coincide con él.
@@ -25,9 +23,6 @@ use Illuminate\Support\Str;
 class PropertyMatchAdNotification extends Notification implements ShouldQueue, ProvidesWhatsAppLogContext
 {
     use Queueable;
-
-    /** Largo máximo de cada variable de la plantilla. */
-    private const MAX_PARAM_LENGTH = 120;
 
     public function __construct(
         public readonly ?int $propertyRequestId = null,
@@ -83,7 +78,7 @@ class PropertyMatchAdNotification extends Notification implements ShouldQueue, P
         return [
             'template'      => $templateConfig['name'],
             'language'      => $templateConfig['language'],
-            'params'        => array_map(fn (string $value) => $this->cleanParam($value), $params),
+            'params'        => array_map(fn (string $value) => app(WhatsAppMatchFormatter::class)->clean($value), $params),
             'button_params' => [0 => (string) $this->propertyListingId],
         ];
     }
@@ -94,23 +89,7 @@ class PropertyMatchAdNotification extends Notification implements ShouldQueue, P
      */
     public function interest(PropertyRequest $propertyRequest, string $locale): string
     {
-        $type        = PropertyType::getLabel((string) $propertyRequest->property_type, $locale);
-        $transaction = TransactionType::getLabel((string) $propertyRequest->transaction_type, $locale);
-
-        $text = __('notifications.whatsapp_match.interest', [
-            'type'        => Str::ucfirst(mb_strtolower($type)),
-            'transaction' => mb_strtolower($transaction),
-        ], $locale);
-
-        $location = $propertyRequest->city ?: ($propertyRequest->state ?: $propertyRequest->country);
-
-        if ($location) {
-            $text .= ' ' . __('notifications.whatsapp_match.location', ['location' => $location], $locale);
-        }
-
-        $budget = $this->budget($propertyRequest, $locale);
-
-        return $budget ? "{$text}, {$budget}" : $text;
+        return app(WhatsAppMatchFormatter::class)->interest($propertyRequest, $locale);
     }
 
     /**
@@ -161,34 +140,6 @@ class PropertyMatchAdNotification extends Notification implements ShouldQueue, P
             ?: $propertyRequest->client_email
             ?: $requester?->email
             ?: __('notifications.whatsapp_match.not_provided', [], $locale);
-    }
-
-    private function budget(PropertyRequest $propertyRequest, string $locale): ?string
-    {
-        $currency = $propertyRequest->currency ?: 'USD';
-        $format   = fn ($amount) => $currency . ' ' . ($locale === 'en'
-            ? number_format((float) $amount, 0, '.', ',')
-            : number_format((float) $amount, 0, ',', '.'));
-
-        $min = (float) $propertyRequest->min_budget > 0 ? $propertyRequest->min_budget : null;
-        $max = (float) $propertyRequest->max_budget > 0 ? $propertyRequest->max_budget : null;
-
-        return match (true) {
-            $min !== null && $max !== null => __('notifications.whatsapp_match.budget_range', ['min' => $format($min), 'max' => $format($max)], $locale),
-            $max !== null                  => __('notifications.whatsapp_match.budget_max', ['amount' => $format($max)], $locale),
-            $min !== null                  => __('notifications.whatsapp_match.budget_min', ['amount' => $format($min)], $locale),
-            default                        => null,
-        };
-    }
-
-    /**
-     * Meta rechaza variables con saltos de línea, tabulaciones o más de 4 espacios seguidos.
-     */
-    private function cleanParam(string $value): string
-    {
-        $value = trim(preg_replace('/\s+/u', ' ', html_entity_decode($value, ENT_QUOTES | ENT_HTML5, 'UTF-8')));
-
-        return Str::limit($value, self::MAX_PARAM_LENGTH, '…');
     }
 
     /**

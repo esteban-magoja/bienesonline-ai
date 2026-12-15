@@ -68,7 +68,7 @@ describe('PropertyRequestCreated event dispatch', function () {
 describe('NotifyMatchingListings listener', function () {
     it('sends a WhatsApp notification to listing owners with matching listings during allowed hours', function () {
         Notification::fake();
-        Carbon::setTestNow(Carbon::parse('2025-01-01 12:00:00'));
+        Carbon::setTestNow(Carbon::parse('2025-01-01 15:00:00'));
 
         $listingOwner = makeTestUser(['movil' => '+5491112345678', 'whatsapp_opt_in' => true, 'movil_verified_at' => now()]);
         $requester    = makeTestUser();
@@ -228,7 +228,7 @@ describe('NotifyMatchingListings listener', function () {
         Notification::assertNothingSent();
     });
 
-    it('re-queues the job when executed outside the 11-18 time window', function () {
+    it('re-queues the job when executed before the allowed hours', function () {
         Carbon::setTestNow(Carbon::parse('2025-01-01 09:00:00'));
 
         $requester = makeTestUser();
@@ -260,7 +260,7 @@ describe('NotifyMatchingListings listener', function () {
 
     it('does not send a second notification to a user notified less than 60 minutes ago', function () {
         Notification::fake();
-        Carbon::setTestNow(Carbon::parse('2025-01-01 12:00:00'));
+        Carbon::setTestNow(Carbon::parse('2025-01-01 15:00:00'));
 
         $listingOwner = makeTestUser(['movil' => '+5491112345678', 'whatsapp_opt_in' => true, 'movil_verified_at' => now()]);
         $requester    = makeTestUser();
@@ -304,7 +304,7 @@ describe('NotifyMatchingListings listener', function () {
 
     it('sends a notification to a user whose last message was more than 60 minutes ago', function () {
         Notification::fake();
-        Carbon::setTestNow(Carbon::parse('2025-01-01 12:00:00'));
+        Carbon::setTestNow(Carbon::parse('2025-01-01 15:00:00'));
 
         $listingOwner = makeTestUser(['movil' => '+5491112345678', 'whatsapp_opt_in' => true, 'movil_verified_at' => now()]);
         $requester    = makeTestUser();
@@ -348,7 +348,7 @@ describe('NotifyMatchingListings listener', function () {
 
     it('sends a notification during legacy import if the last message was more than 60 minutes ago', function () {
         Notification::fake();
-        Carbon::setTestNow(Carbon::parse('2025-01-01 12:00:00'));
+        Carbon::setTestNow(Carbon::parse('2025-01-01 15:00:00'));
 
         $listingOwner = makeTestUser(['movil' => '+5491112345678', 'whatsapp_opt_in' => true, 'movil_verified_at' => now()]);
         $requester    = makeTestUser();
@@ -392,7 +392,7 @@ describe('NotifyMatchingListings listener', function () {
 
     it('does not send a second notification during legacy import if a message was sent less than 60 minutes ago', function () {
         Notification::fake();
-        Carbon::setTestNow(Carbon::parse('2025-01-01 12:00:00'));
+        Carbon::setTestNow(Carbon::parse('2025-01-01 15:00:00'));
 
         $listingOwner = makeTestUser(['movil' => '+5491112345678', 'whatsapp_opt_in' => true, 'movil_verified_at' => now()]);
         $requester    = makeTestUser();
@@ -436,7 +436,7 @@ describe('NotifyMatchingListings listener', function () {
 
     it('passes the request and the owner listing with the highest score to the notification', function () {
         Notification::fake();
-        Carbon::setTestNow(Carbon::parse('2025-01-01 12:00:00'));
+        Carbon::setTestNow(Carbon::parse('2025-01-01 15:00:00'));
 
         $listingOwner = makeTestUser(['movil' => '+5491112345678', 'whatsapp_opt_in' => true, 'movil_verified_at' => now()]);
         $requester    = makeTestUser();

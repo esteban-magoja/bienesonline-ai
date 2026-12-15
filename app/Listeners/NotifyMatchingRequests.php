@@ -13,7 +13,7 @@ use Illuminate\Support\Facades\Log;
 
 /**
  * Avisa a los dueños de solicitudes que coinciden con un anuncio nuevo o reactivado.
- * Excluye las solicitudes legacy (asociadas al usuario de import:legacy-requests),
+ * Excluye las solicitudes legacy (asociadas al usuario de import:legacy-requests) y las del dueño del anuncio,
  * envía un solo aviso por usuario aunque tenga varias solicitudes compatibles
  * y como máximo 1 aviso por usuario y día. Sin requisito de premium, solo a emails verificados.
  */
@@ -33,7 +33,8 @@ class NotifyMatchingRequests implements ShouldQueue
             // Sin límite: las solicitudes legacy son mayoría y un take() previo dejaría afuera a las reales.
             $qualityMatches = $this->matchingService->getAllMatchesForListing($listing)
                 ->filter(fn ($request) => $request->match_score >= $minScore)
-                ->reject(fn ($request) => (int) $request->user_id === $legacyUserId);
+                ->reject(fn ($request) => (int) $request->user_id === $legacyUserId)
+                ->reject(fn ($request) => (int) $request->user_id === (int) $listing->user_id);
 
             Log::info("PropertyListing #{$listing->id} created. Found {$qualityMatches->count()} quality matches (score >= {$minScore}, sin legacy)");
 
