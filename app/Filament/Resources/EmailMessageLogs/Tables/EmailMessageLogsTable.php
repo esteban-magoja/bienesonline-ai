@@ -18,19 +18,25 @@ class EmailMessageLogsTable
                 IconColumn::make('status')
                     ->label('Estado')
                     ->icon(fn (string $state): string => match ($state) {
-                        'sent'   => 'heroicon-o-check-circle',
-                        'failed' => 'heroicon-o-x-circle',
-                        default  => 'heroicon-o-question-mark-circle',
+                        'sent'              => 'heroicon-o-check-circle',
+                        'failed'            => 'heroicon-o-x-circle',
+                        'pending', 'sending' => 'heroicon-o-clock',
+                        'skipped'           => 'heroicon-o-minus-circle',
+                        default             => 'heroicon-o-question-mark-circle',
                     })
                     ->color(fn (string $state): string => match ($state) {
-                        'sent'   => 'success',
-                        'failed' => 'danger',
-                        default  => 'gray',
+                        'sent'              => 'success',
+                        'failed'            => 'danger',
+                        'pending', 'sending' => 'warning',
+                        default             => 'gray',
                     })
                     ->tooltip(fn (string $state): string => match ($state) {
-                        'sent'   => 'Enviado',
-                        'failed' => 'Fallido',
-                        default  => $state,
+                        'sent'    => 'Enviado',
+                        'failed'  => 'Fallido',
+                        'pending' => 'En cola',
+                        'sending' => 'Enviando',
+                        'skipped' => 'Omitido',
+                        default   => $state,
                     })
                     ->sortable(),
                 TextColumn::make('notifiable.name')
@@ -48,12 +54,14 @@ class EmailMessageLogsTable
                     ->label('Evento')
                     ->badge()
                     ->color(fn (?string $state): string => match ($state) {
-                        'match_ad' => 'info',
-                        default    => 'gray',
+                        'match_ad'      => 'info',
+                        'match_request' => 'success',
+                        default         => 'gray',
                     })
                     ->formatStateUsing(fn (?string $state): string => match ($state) {
-                        'match_ad' => 'Match Anuncio',
-                        default    => $state ?? '—',
+                        'match_ad'      => 'Match Anuncio',
+                        'match_request' => 'Match Solicitud',
+                        default         => $state ?? '—',
                     }),
                 TextColumn::make('subject')
                     ->label('Asunto')
@@ -66,6 +74,11 @@ class EmailMessageLogsTable
                 TextColumn::make('propertyRequest.title')
                     ->label('Solicitud')
                     ->limit(30)
+                    ->toggleable(),
+                TextColumn::make('propertyListing.title')
+                    ->label('Anuncio')
+                    ->limit(30)
+                    ->placeholder('—')
                     ->toggleable(),
                 TextColumn::make('error_message')
                     ->label('Error')
@@ -81,13 +94,16 @@ class EmailMessageLogsTable
                 SelectFilter::make('status')
                     ->label('Estado')
                     ->options([
-                        'sent'   => 'Enviado',
-                        'failed' => 'Fallido',
+                        'sent'    => 'Enviado',
+                        'failed'  => 'Fallido',
+                        'pending' => 'En cola',
+                        'skipped' => 'Omitido',
                     ]),
                 SelectFilter::make('event_type')
                     ->label('Evento')
                     ->options([
-                        'match_ad' => 'Match Anuncio',
+                        'match_ad'      => 'Match Anuncio',
+                        'match_request' => 'Match Solicitud',
                     ]),
             ])
             ->defaultSort('created_at', 'desc')

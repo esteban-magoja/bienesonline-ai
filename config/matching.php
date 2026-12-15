@@ -84,6 +84,18 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | Email a solicitantes: tope por hora
+    |--------------------------------------------------------------------------
+    |
+    | NotifyMatchingRequests deja los emails en cola (email_message_logs, estado
+    | pending) y SendRequesterMatchEmailsJob envía como máximo esta cantidad por
+    | hora, para no superar el límite del hosting.
+    |
+    */
+    'requester_emails_per_hour' => (int) env('MATCHING_REQUESTER_EMAILS_PER_HOUR', 100),
+
+    /*
+    |--------------------------------------------------------------------------
     | WhatsApp a solicitantes (anuncio nuevo que coincide con su solicitud)
     |--------------------------------------------------------------------------
     |

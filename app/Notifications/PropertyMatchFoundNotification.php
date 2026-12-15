@@ -37,16 +37,18 @@ class PropertyMatchFoundNotification extends Notification implements ShouldQueue
 
     /**
      * Get the mail representation of the notification.
+     * Al devolver un Mailable (y no un MailMessage) Laravel no completa el destinatario:
+     * sin ->to() el envío falla con 'An email must have a "To", "Cc", or "Bcc" header'.
      */
-    public function toMail(object $notifiable)
+    public function toMail(object $notifiable): PropertyMatchFoundMail
     {
-        return new PropertyMatchFoundMail(
+        return (new PropertyMatchFoundMail(
             $notifiable,
             $this->request,
             $this->property,
             $this->matchScore,
             $this->matchReasons
-        );
+        ))->to($notifiable->email, $notifiable->name);
     }
 
     /**

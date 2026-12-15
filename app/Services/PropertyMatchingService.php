@@ -556,6 +556,17 @@ class PropertyMatchingService
      * @param PropertyListing $listing
      * @return array
      */
+    /**
+     * Score de una solicitud para un anuncio (mismo cálculo que findMatchesForListing).
+     * Lo usa el envío diferido de emails, que recalcula el score al enviar.
+     *
+     * @return array{level: string, score: int, details: array<int, string>}
+     */
+    public function scoreRequestForListing(PropertyRequest $request, PropertyListing $listing): array
+    {
+        return $this->calculateMatchLevelForListing($request, $listing);
+    }
+
     protected function calculateMatchLevelForListing(PropertyRequest $request, PropertyListing $listing): array
     {
         return $this->calculateMatchLevel($listing, $request);

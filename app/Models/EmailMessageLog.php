@@ -8,6 +8,16 @@ use Illuminate\Database\Eloquent\Relations\MorphTo;
 
 class EmailMessageLog extends Model
 {
+    public const STATUS_PENDING = 'pending';
+
+    public const STATUS_SENDING = 'sending';
+
+    public const STATUS_SENT = 'sent';
+
+    public const STATUS_FAILED = 'failed';
+
+    public const STATUS_SKIPPED = 'skipped';
+
     protected $table = 'email_message_logs';
 
     protected $fillable = [

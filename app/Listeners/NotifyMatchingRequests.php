@@ -3,6 +3,9 @@
 namespace App\Listeners;
 
 use App\Events\PropertyListingCreated;
+use App\Jobs\SendRequesterMatchEmailsJob;
+use App\Models\EmailMessageLog;
+use App\Models\PropertyListing;
 use App\Models\User;
 use App\Notifications\PropertyMatchFoundNotification;
 use App\Services\PropertyMatchingService;
@@ -16,10 +19,16 @@ use Illuminate\Support\Facades\Log;
  * Excluye las solicitudes legacy (asociadas al usuario de import:legacy-requests) y las del dueño del anuncio,
  * envía un solo aviso por usuario aunque tenga varias solicitudes compatibles
  * y como máximo 1 aviso por usuario y día. Sin requisito de premium, solo a emails verificados.
+ *
+ * No envía en el momento: deja cada email en email_message_logs (estado pending, evento
+ * match_request) y SendRequesterMatchEmailsJob los envía respetando el tope por hora.
  */
 class NotifyMatchingRequests implements ShouldQueue
 {
     use InteractsWithQueue;
+
+    /** Valor de event_type en email_message_logs ("Match Solicitud" en Logs Email). */
+    public const EVENT_TYPE = 'match_request';
 
     public function __construct(protected PropertyMatchingService $matchingService) {}
 
@@ -43,6 +52,8 @@ class NotifyMatchingRequests implements ShouldQueue
                 ->sortByDesc('match_score')
                 ->unique('user_id');
 
+            $queued = 0;
+
             foreach ($bestRequestByUser as $request) {
                 $user = User::find($request->user_id);
 
@@ -57,26 +68,37 @@ class NotifyMatchingRequests implements ShouldQueue
                     continue;
                 }
 
-                try {
-                    $user->notifyNow(new PropertyMatchFoundNotification(
-                        $request,
-                        $listing,
-                        (int) $request->match_score,
-                        $request->match_details ?? []
-                    ));
+                $this->queueEmail($user, $request->id, $listing);
+                $queued++;
+            }
 
-                    Log::info("Notified user #{$user->id} about match: PropertyRequest #{$request->id} ↔ PropertyListing #{$listing->id} (score: {$request->match_score})");
-                } catch (\Throwable $e) {
-                    // Liberar el lock para que un próximo anuncio del día pueda reintentar.
-                    Cache::forget($this->lockKey($user->id));
+            if ($queued > 0) {
+                SendRequesterMatchEmailsJob::dispatch();
 
-                    Log::warning("NotifyMatchingRequests: falló el envío a user #{$user->id}: {$e->getMessage()}");
-                }
+                Log::info("NotifyMatchingRequests: {$queued} emails en cola por PropertyListing #{$listing->id}.");
             }
         } catch (\Exception $e) {
             Log::error("Error processing matches for PropertyListing #{$listing->id}: " . $e->getMessage());
             // No lanzar excepción para no bloquear la creación del anuncio
         }
+    }
+
+    private function queueEmail(User $user, int $propertyRequestId, PropertyListing $listing): void
+    {
+        $locale = $user->preferredLocale();
+
+        EmailMessageLog::create([
+            'notifiable_type'     => User::class,
+            'notifiable_id'       => $user->id,
+            'email'               => $user->email,
+            'notification_class'  => PropertyMatchFoundNotification::class,
+            'event_type'          => self::EVENT_TYPE,
+            'subject'             => __('emails.property_match.subject', [], $locale),
+            'language_code'       => $locale,
+            'property_listing_id' => $listing->id,
+            'property_request_id' => $propertyRequestId,
+            'status'              => EmailMessageLog::STATUS_PENDING,
+        ]);
     }
 
     /**
@@ -93,12 +115,14 @@ class NotifyMatchingRequests implements ShouldQueue
     }
 
     /**
-     * El canal database de PropertyMatchFoundNotification deja registro en `notifications`.
+     * Respaldo del lock de cache: un email del día en cola, en envío o enviado.
      */
     private function wasNotifiedToday(User $user): bool
     {
-        return $user->notifications()
-            ->where('type', PropertyMatchFoundNotification::class)
+        return EmailMessageLog::where('notifiable_type', User::class)
+            ->where('notifiable_id', $user->id)
+            ->where('event_type', self::EVENT_TYPE)
+            ->whereIn('status', [EmailMessageLog::STATUS_PENDING, EmailMessageLog::STATUS_SENDING, EmailMessageLog::STATUS_SENT])
             ->where('created_at', '>=', now()->startOfDay())
             ->exists();
     }

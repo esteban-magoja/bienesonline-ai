@@ -246,3 +246,27 @@ describe('WhatsApp notifications toggle in profile', function () {
             ->whatsapp_opt_in_at->not->toBeNull();
     });
 });
+
+describe('PhoneVerificationNotification template', function () {
+    it('keeps the name within the 30 characters Meta allows', function (string $name, string $expected) {
+        expect(PhoneVerificationNotification::nameParam($name))->toBe($expected);
+    })->with([
+        'trailing space'     => ['Marcia Suyapa Hernandez Aranda ', 'Marcia Suyapa Hernandez Aranda'],
+        'short name'         => ['Ana', 'Ana'],
+        'long name'          => ['Inmobiliaria Inversiones Del Valle SRL', 'Inmobiliaria Inversiones Del'],
+        'single long word'   => ['Supercalifragilisticoespialidosoxx', 'Supercalifragilisticoespialido'],
+        'repeated spaces'    => ["Juan   Carlos\tPérez", 'Juan Carlos Pérez'],
+    ]);
+
+    it('sends the shortened name in the template', function () {
+        $user = User::factory()->create([
+            'name'                     => 'Inmobiliaria Inversiones Del Valle SRL',
+            'movil'                    => '+5491112345678',
+            'movil_verification_token' => 'token',
+        ]);
+
+        $message = (new PhoneVerificationNotification)->toWhatsApp($user);
+
+        expect($message['params'][0])->toBe('Inmobiliaria Inversiones Del');
+    });
+});

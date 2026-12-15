@@ -8,5 +8,6 @@
     "This password reset link will expire in :count minutes.": "Este enlace para restablecer la contraseña expirará en :count minutos.",
     "If you did not request a password reset, no further action is required.": "Si no solicitaste restablecer tu contraseña, no necesitas hacer nada más.",
     "Regards": "Saludos",
-    "Whoops!": "¡Ups!"
+    "Whoops!": "¡Ups!",
+    "All rights reserved.": "Todos los derechos reservados."
 }

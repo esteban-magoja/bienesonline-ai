@@ -11,17 +11,28 @@ return [
     */
 
     'property_match' => [
-        'subject' => '¡Nueva propiedad coincide con tu búsqueda!',
+        'subject' => 'Nuevo inmueble para tu búsqueda',
         'greeting' => '¡Hola :name!',
-        'intro' => 'Hemos encontrado una propiedad que coincide con tu solicitud de búsqueda.',
+        'intro' => 'Se publicó un inmueble que coincide con tu solicitud de búsqueda.',
         'request_title' => 'Tu solicitud',
-        'property_details' => 'Detalles de la propiedad',
-        'match_score' => 'Nivel de coincidencia',
-        'match_reasons' => 'Por qué coincide',
-        'view_property' => 'Ver Propiedad',
-        'view_all_matches' => 'Ver Todas las Coincidencias',
-        'unsubscribe' => 'Si no deseas recibir estas notificaciones, puedes desactivar tu solicitud en tu panel de control.',
-        'footer' => 'Gracias por usar nuestra plataforma.',
+        'property_details' => 'El inmueble',
+        'match_score' => 'Coincidencia',
+        'match_reasons' => 'Por qué coincide con tu solicitud',
+        'reasons' => [
+            'property_type' => 'Es el tipo de inmueble que buscas',
+            'transaction_type' => 'Es la operación que buscas',
+            'price' => 'El precio está dentro de tu presupuesto',
+            'city' => 'Está en la ciudad que elegiste',
+            'state' => 'Está en la provincia que elegiste',
+            'bedrooms' => 'Tiene los dormitorios que pediste',
+            'bathrooms' => 'Tiene los baños que pediste',
+            'area' => 'Tiene la superficie que pediste',
+        ],
+        'bedrooms' => '{1} 1 dormitorio|[2,*] :count dormitorios',
+        'bathrooms' => '{1} 1 baño|[2,*] :count baños',
+        'view_property' => 'Ver inmueble',
+        'view_all_matches' => 'Ver todas las coincidencias',
+        'unsubscribe' => 'Recibes este email porque tienes una solicitud de búsqueda activa. Si ya no te interesa, puedes desactivarla desde tu panel.',
     ],
 
     'property_match_ad' => [

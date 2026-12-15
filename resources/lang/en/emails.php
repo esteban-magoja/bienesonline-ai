@@ -11,17 +11,28 @@ return [
     */
 
     'property_match' => [
-        'subject' => 'New property matches your search!',
+        'subject' => 'New property for your search',
         'greeting' => 'Hello :name!',
-        'intro' => 'We found a property that matches your search request.',
+        'intro' => 'A property that matches your search request was just listed.',
         'request_title' => 'Your request',
-        'property_details' => 'Property details',
-        'match_score' => 'Match level',
-        'match_reasons' => 'Why it matches',
-        'view_property' => 'View Property',
-        'view_all_matches' => 'View All Matches',
-        'unsubscribe' => 'If you don\'t want to receive these notifications, you can deactivate your request in your dashboard.',
-        'footer' => 'Thank you for using our platform.',
+        'property_details' => 'The property',
+        'match_score' => 'Match',
+        'match_reasons' => 'Why it matches your request',
+        'reasons' => [
+            'property_type' => 'It is the type of property you are looking for',
+            'transaction_type' => 'It is the operation you are looking for',
+            'price' => 'The price is within your budget',
+            'city' => 'It is in the city you chose',
+            'state' => 'It is in the state/province you chose',
+            'bedrooms' => 'It has the bedrooms you asked for',
+            'bathrooms' => 'It has the bathrooms you asked for',
+            'area' => 'It has the area you asked for',
+        ],
+        'bedrooms' => '{1} 1 bedroom|[2,*] :count bedrooms',
+        'bathrooms' => '{1} 1 bathroom|[2,*] :count bathrooms',
+        'view_property' => 'View property',
+        'view_all_matches' => 'View all matches',
+        'unsubscribe' => 'You are receiving this email because you have an active search request. If you are no longer interested, you can deactivate it from your dashboard.',
     ],
 
     'property_match_ad' => [
