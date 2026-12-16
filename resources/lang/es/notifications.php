@@ -23,7 +23,7 @@ return [
     'empty_state' => 'No tienes notificaciones',
 
     /*
-    | Variables de las plantillas de WhatsApp de match (match_consulta / match_aviso).
+    | Variables de las plantillas de WhatsApp de match (coincidencia_anuncio / coincidencia_aviso).
     | Meta no admite saltos de línea en las variables: textos de una sola línea.
     */
     'whatsapp_match' => [

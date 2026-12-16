@@ -59,7 +59,7 @@ describe('PropertyMatchAdNotification templates', function () {
 
         $message = (new PropertyMatchAdNotification($request->id, 555))->toWhatsApp($owner);
 
-        expect($message['template'])->toBe('match_consulta')
+        expect($message['template'])->toBe('coincidencia_anuncio')
             ->and($message['language'])->toBe('es')
             ->and($message['params'])->toBe([
                 'owner_name' => 'Laura',
@@ -76,7 +76,7 @@ describe('PropertyMatchAdNotification templates', function () {
 
         $message = (new PropertyMatchAdNotification($request->id, 555))->toWhatsApp($owner);
 
-        expect($message['template'])->toBe('match_aviso')
+        expect($message['template'])->toBe('coincidencia_aviso')
             ->and($message['params'])->toBe([
                 'owner_name' => 'Laura',
                 'name'       => 'Juan Pérez',
@@ -188,7 +188,7 @@ describe('PropertyMatchAdNotification templates', function () {
             $template = $httpRequest['template'];
 
             return $httpRequest['to'] === '5491112345678'
-                && $template['name'] === 'match_aviso'
+                && $template['name'] === 'coincidencia_aviso'
                 && $template['components'][0]['parameters'][1] === ['type' => 'text', 'text' => 'Juan Pérez', 'parameter_name' => 'name']
                 && $template['components'][1] === [
                     'type'       => 'button',

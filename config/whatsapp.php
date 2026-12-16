@@ -135,7 +135,7 @@ return [
          */
         'match_ad_contact' => [
             'es' => [
-                'name' => env('WHATSAPP_MATCH_CONTACT_TEMPLATE_ES', 'match_consulta'),
+                'name' => env('WHATSAPP_MATCH_CONTACT_TEMPLATE_ES', 'coincidencia_anuncio'),
                 'language' => env('WHATSAPP_MATCH_CONTACT_LANGUAGE_ES', 'es'),
             ],
             'en' => [
@@ -150,7 +150,7 @@ return [
          */
         'match_ad_notice' => [
             'es' => [
-                'name' => env('WHATSAPP_MATCH_NOTICE_TEMPLATE_ES', 'match_aviso'),
+                'name' => env('WHATSAPP_MATCH_NOTICE_TEMPLATE_ES', 'coincidencia_aviso'),
                 'language' => env('WHATSAPP_MATCH_NOTICE_LANGUAGE_ES', 'es'),
             ],
             'en' => [

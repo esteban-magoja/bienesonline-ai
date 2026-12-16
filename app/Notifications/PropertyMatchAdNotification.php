@@ -15,8 +15,8 @@ use Illuminate\Notifications\Notification;
  * Aviso por WhatsApp al dueño de un anuncio cuando una solicitud nueva coincide con él.
  *
  * Con solicitud y anuncio usa las plantillas con datos del interesado:
- * - match_ad_contact (match_consulta / match_contact): dueños con acceso premium, incluye el contacto.
- * - match_ad_notice (match_aviso / match_notice): dueños sin premium, sin datos de contacto.
+ * - match_ad_contact (coincidencia_anuncio / match_contact): dueños con acceso premium, incluye el contacto.
+ * - match_ad_notice (coincidencia_aviso / match_notice): dueños sin premium, sin datos de contacto.
  * Ambas llevan un botón al match del anuncio. Sin solicitud o anuncio (o si la solicitud
  * ya no existe) se usa la plantilla general match_ad.
  */
