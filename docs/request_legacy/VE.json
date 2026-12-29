@@ -3,8 +3,7 @@
 {"type":"database","name":"admin_bienes_venezuela"},
 {"type":"table","name":"c","database":"admin_bienes_venezuela","data":
 [
-{"fecha":"2026-12-08 15:51:14","nombre":"Brenda Briceño","email":"Bbbb1993@gmail.com","telefono":"04167123313","tipo_inmueble":"Finca","tipo_operacion":"Venta","provincia_inmueble":"Portuguesa","localidad_inmueble":"Guanare"},
-{"fecha":"2026-12-14 09:38:22","nombre":"Luis Burgos","email":"luis.burgos@vepica.com","telefono":"04265904122","tipo_inmueble":"Galpon","tipo_operacion":"Alquiler","provincia_inmueble":"Monagas","localidad_inmueble":"Punta De Mata"}
+{"fecha":"2026-12-28 14:04:43","nombre":"Tomás Calzadilla","email":"calzadillaespana2024@gmail.com","telefono":"","tipo_inmueble":"Apartamento","tipo_operacion":"Alquiler","provincia_inmueble":"Anzoátegui","localidad_inmueble":"El Tigre"}
 ]
 }
 ]

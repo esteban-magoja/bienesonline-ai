@@ -3,7 +3,7 @@
 {"type":"database","name":"admin_bienes_honduras"},
 {"type":"table","name":"c","database":"admin_bienes_honduras","data":
 [
-{"fecha":"2026-12-07 13:35:41","nombre":"Raquel","email":"raquelmelgar11@yahoo.com","telefono":"33963991","tipo_inmueble":"Local","tipo_operacion":"Alquiler","provincia_inmueble":"Francisco Morazán","localidad_inmueble":"Tegucigalpa"}
+{"fecha":"2026-12-28 23:00:03","nombre":"Angélica Muñoz","email":"melisiza15@gmail.com","telefono":"97585364","tipo_inmueble":"Casa","tipo_operacion":"Venta","provincia_inmueble":"Francisco Morazán","localidad_inmueble":"Tegucigalpa"}
 ]
 }
 ]

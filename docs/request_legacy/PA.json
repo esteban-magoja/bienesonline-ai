@@ -3,9 +3,10 @@
 {"type":"database","name":"admin_bienes_panama"},
 {"type":"table","name":"c","database":"admin_bienes_panama","data":
 [
-{"fecha":"2026-12-09 11:47:56","nombre":"Carlos Humberto Pelaez","email":"pelaezch@gmail.com","telefono":"60701010","tipo_inmueble":"Apartamento","tipo_operacion":"Alquiler","provincia_inmueble":"Panamá","localidad_inmueble":"Ciudad De Panamá"},
-{"fecha":"2026-12-09 18:48:32","nombre":"Dianeth Villamonte","email":"villamontedianeth@gmail.com","telefono":"66258242","tipo_inmueble":"Casa","tipo_operacion":"Alquiler","provincia_inmueble":"Panamá","localidad_inmueble":"San Miguelito"},
-{"fecha":"2026-12-10 20:06:35","nombre":"Juliette","email":"jatencio@outlook.es","telefono":"68262746","tipo_inmueble":"Apartamento","tipo_operacion":"Alquiler","provincia_inmueble":"Panamá","localidad_inmueble":"Betania"}
+{"fecha":"2026-12-27 19:13:16","nombre":"Josde Sosa","email":"sosajosdeli@gmail.com","telefono":"66095511","tipo_inmueble":"Apartamento","tipo_operacion":"Alquiler","provincia_inmueble":"Panamá","localidad_inmueble":"Pueblo Nuevo"},
+{"fecha":"2026-12-27 19:36:43","nombre":"Josdeli Sosa","email":"sosajosdeli@gmail.com","telefono":"66095511","tipo_inmueble":"Apartamento","tipo_operacion":"Alquiler","provincia_inmueble":"Panamá","localidad_inmueble":"Betania"},
+{"fecha":"2026-12-26 21:26:24","nombre":"Hayya Lee-McDonald","email":"hayyalee@gmail.com","telefono":"+1917 561 9606","tipo_inmueble":"Casa","tipo_operacion":"Alquiler","provincia_inmueble":"Panamá Oeste","localidad_inmueble":"La Chorrera"},
+{"fecha":"2026-12-20 21:36:41","nombre":"Jing","email":"lilimarie069@gmail.com","telefono":"63418492","tipo_inmueble":"Apartamento","tipo_operacion":"Alquiler","provincia_inmueble":"Panamá","localidad_inmueble":"Ciudad De Panamá"}
 ]
 }
 ]

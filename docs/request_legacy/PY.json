@@ -3,7 +3,7 @@
 {"type":"database","name":"admin_bienes_paraguay"},
 {"type":"table","name":"c","database":"admin_bienes_paraguay","data":
 [
-{"fecha":"2026-12-12 11:20:02","nombre":"Maria Helena Marques ","email":"mhm2425@yahoo.com.br","telefono":"18997129177","tipo_inmueble":"Departamento","tipo_operacion":"Venta","provincia_inmueble":"Amambay","localidad_inmueble":"Pedro Juan Caballero"}
+{"fecha":"2026-12-28 12:14:10","nombre":"Thania","email":"medinathania47@gmail.com","telefono":"0975171754","tipo_inmueble":"Departamento","tipo_operacion":"Alquiler","provincia_inmueble":"Central","localidad_inmueble":"San Lorenzo"}
 ]
 }
 ]

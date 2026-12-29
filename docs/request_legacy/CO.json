@@ -3,13 +3,10 @@
 {"type":"database","name":"admin_bienes_colombia"},
 {"type":"table","name":"c","database":"admin_bienes_colombia","data":
 [
-{"fecha":"2026-12-09 10:55:56","nombre":"WILSON GERARDO PEÑA PARRA","email":"ingenieria324@gmail.com","telefono":"3138728179","tipo_inmueble":"Casa","tipo_operacion":"Venta","provincia_inmueble":"Bogotá D.C","localidad_inmueble":"Bogotá"},
-{"fecha":"2026-12-13 09:33:52","nombre":"Leon","email":"roastin@yahoo.com","telefono":"3150516709","tipo_inmueble":"Finca","tipo_operacion":"Venta","provincia_inmueble":"Risaralda","localidad_inmueble":"Santa Rosa De Cabal"},
-{"fecha":"2026-12-13 09:37:14","nombre":"Leon","email":"roastin@yahoo.com","telefono":"3150516709","tipo_inmueble":"Finca","tipo_operacion":"Venta","provincia_inmueble":"Risaralda","localidad_inmueble":"Pereira"},
-{"fecha":"2026-12-13 09:40:06","nombre":"Leon","email":"roastin@yahoo.com","telefono":"3150516709","tipo_inmueble":"Casa","tipo_operacion":"Venta","provincia_inmueble":"Quindío","localidad_inmueble":"Calarcá"},
-{"fecha":"2026-12-13 09:41:10","nombre":"Leon","email":"roastin@yahoo.com","telefono":"3150516709","tipo_inmueble":"Casa","tipo_operacion":"Venta","provincia_inmueble":"Quindío","localidad_inmueble":"Circasia"},
-{"fecha":"2026-12-13 09:41:50","nombre":"Leon","email":"roastin@yahoo.com","telefono":"3150516709","tipo_inmueble":"Casa","tipo_operacion":"Venta","provincia_inmueble":"Quindío","localidad_inmueble":"Armenia"},
-{"fecha":"2026-12-13 12:01:48","nombre":"aida mojica","email":"aidamojica9@gmail.com","telefono":"3246037236","tipo_inmueble":"Casa","tipo_operacion":"Arriendo","provincia_inmueble":"Cesar","localidad_inmueble":"Valledupar"}
+{"fecha":"2026-12-17 10:16:24","nombre":"CAROLINA ARIAS","email":"karitoarias2009@hotmail.com","telefono":"3102238429","tipo_inmueble":"Bodega","tipo_operacion":"Venta","provincia_inmueble":"Cundinamarca","localidad_inmueble":"Chia"},
+{"fecha":"2026-12-19 11:26:46","nombre":"Ana María ","email":"anigh19@gmail.com","telefono":"3239906636","tipo_inmueble":"Apartamento","tipo_operacion":"Venta","provincia_inmueble":"Antioquia","localidad_inmueble":"Bello"},
+{"fecha":"2026-12-21 20:12:44","nombre":"Yorledis Ramos Villegas ","email":"yorledisramosv20@gmail.com.co","telefono":"3116186310","tipo_inmueble":"Lote","tipo_operacion":"Venta","provincia_inmueble":"Antioquia","localidad_inmueble":"Barbosa"},
+{"fecha":"2026-12-22 10:29:11","nombre":"Julio Cesar Carmona","email":"jccarmona38640@gmail.com","telefono":"+34624205288","tipo_inmueble":"Lote","tipo_operacion":"Venta","provincia_inmueble":"Valle Del Cauca","localidad_inmueble":"Palmira"}
 ]
 }
 ]

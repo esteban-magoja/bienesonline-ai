@@ -3,7 +3,8 @@
 {"type":"database","name":"admin_bienes_mexico"},
 {"type":"table","name":"c","database":"admin_bienes_mexico","data":
 [
-{"fecha":"2026-11-21 20:21:49","nombre":"Dana ","email":"dd6680325@gmail.com","telefono":"2206472424","tipo_inmueble":"Departamento","tipo_operacion":"Renta","provincia_inmueble":"México","localidad_inmueble":"Naucalpan De Juárez"}
+{"fecha":"2026-12-25 19:37:28","nombre":"Rogelio Ejemplo","email":"rogelio.ejemplo@ejemplo.com","telefono":"4421561028","tipo_inmueble":"Departamento","tipo_operacion":"Renta","provincia_inmueble":"Querétaro Arteaga","localidad_inmueble":"Corregidora"},
+{"fecha":"2026-12-26 14:27:36","nombre":"Cynthia Pilar Reyes vega","email":"cynthi_magic@hotmail.com","telefono":"5525059915","tipo_inmueble":"Local","tipo_operacion":"Renta","provincia_inmueble":"México","localidad_inmueble":"Chalco De Díaz Covarrubias"}
 ]
 }
 ]
